@@ -1,0 +1,10 @@
+@extends('layouts.admin')
+@section('title', 'Ajouter un service')
+
+@section('content')
+<form action="{{ route('admin.services.store') }}" method="POST" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 max-w-2xl space-y-5">
+    @csrf
+    @include('admin.services._form')
+    <button class="px-6 py-3 rounded-xl bg-skyblue text-white font-semibold hover:bg-navy transition">Enregistrer</button>
+</form>
+@endsection
