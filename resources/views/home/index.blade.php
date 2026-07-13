@@ -83,6 +83,55 @@
     </div>
 </section>
 
+{{-- NOS REALISATIONS --}}
+<section id="realisations" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+        <p class="text-skyblue font-semibold mb-2">Nos Réalisations</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-navy">Quelques projets dont nous sommes fiers</h2>
+    </div>
+
+    @if ($realisations->isEmpty())
+        <p class="text-slate-500 text-center">Aucune réalisation publiée pour le moment.</p>
+    @else
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach ($realisations as $r)
+            <div class="group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-white"
+                 data-aos="fade-up" data-aos-delay="{{ $loop->index * 80 }}">
+                <div class="h-52 bg-slate-100 overflow-hidden">
+                    @if ($r->cover_image)
+                        <img src="{{ asset('storage/' . $r->cover_image) }}" alt="{{ $r->title }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    @else
+                        <div class="w-full h-full flex items-center justify-center text-slate-300 text-4xl"><i class="bi bi-image"></i></div>
+                    @endif
+
+                    @if ($r->is_featured)
+                        <span class="absolute top-3 left-3 bg-skyblue text-white text-xs font-semibold px-3 py-1 rounded-full">Coup de cœur</span>
+                    @endif
+                </div>
+                <div class="p-6">
+                    @if ($r->category)
+                        <span class="text-xs font-semibold text-skyblue uppercase tracking-wide">{{ $r->category }}</span>
+                    @endif
+                    <h3 class="text-lg font-bold text-navy mt-1 mb-2">{{ $r->title }}</h3>
+                    @if ($r->description)
+                        <p class="text-slate-600 text-sm mb-4">{{ Str::limit($r->description, 100) }}</p>
+                    @endif
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>{{ $r->client_name }}</span>
+                        @if ($r->project_url)
+                            <a href="{{ $r->project_url }}" target="_blank" class="text-skyblue font-semibold flex items-center gap-1 hover:underline">
+                                Voir le projet <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    @endif
+</section>
+
 {{-- TEMOIGNAGES --}}
 <section id="temoignages" class="max-w-7xl mx-auto px-6 py-20">
     <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">

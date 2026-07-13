@@ -23,6 +23,7 @@
     <div x-show="open" x-transition class="md:hidden bg-white shadow-lg px-6 py-4 flex flex-col gap-4 text-navy font-medium">
         <a href="#accueil" @click="open=false">Accueil</a>
         <a href="#services" @click="open=false">Services</a>
+        <a href="#realisations" class="hover:text-skyblue transition">Réalisations</a>
         <a href="#pourquoi" @click="open=false">Pourquoi nous</a>
         <a href="#temoignages" @click="open=false">Témoignages</a>
         <a href="#devis" @click="open=false" class="px-4 py-2 rounded-full bg-skyblue text-white text-center">Demander un devis</a>

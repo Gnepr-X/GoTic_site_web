@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\QuoteRequestController as AdminQuoteRequestContro
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
+use App\Http\Controllers\Admin\RealisationController as AdminRealisationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\QuoteRequestController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     Route::resource('services', AdminServiceController::class)->except(['show']);
     Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
+    Route::resource('realisations', AdminRealisationController::class)->except(['show']);
 
     Route::get('quotes', [AdminQuoteRequestController::class, 'index'])->name('quotes.index');
     Route::get('quotes/{quote}', [AdminQuoteRequestController::class, 'show'])->name('quotes.show');

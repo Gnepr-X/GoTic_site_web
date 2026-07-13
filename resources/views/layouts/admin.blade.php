@@ -18,6 +18,7 @@
             <a href="{{ route('admin.quotes.index') }}" class="{{ $link }} {{ request()->routeIs('admin.quotes.*') ? 'bg-skyblue' : '' }}"><i class="bi bi-envelope-paper"></i> Demandes de devis</a>
             <a href="{{ route('admin.services.index') }}" class="{{ $link }} {{ request()->routeIs('admin.services.*') ? 'bg-skyblue' : '' }}"><i class="bi bi-grid-3x3-gap"></i> Services</a>
             <a href="{{ route('admin.testimonials.index') }}" class="{{ $link }} {{ request()->routeIs('admin.testimonials.*') ? 'bg-skyblue' : '' }}"><i class="bi bi-chat-quote"></i> Témoignages</a>
+            <a href="{{ route('admin.realisations.index') }}" class="{{ $link }} {{ request()->routeIs('admin.realisations.*') ? 'bg-skyblue' : '' }}"><i class="bi bi-kanban"></i> Nos Réalisations</a>
             <a href="{{ route('admin.settings.edit') }}" class="{{ $link }} {{ request()->routeIs('admin.settings.*') ? 'bg-skyblue' : '' }}"><i class="bi bi-gear"></i> Paramètres du site</a>
             <a href="{{ route('home') }}" target="_blank" class="{{ $link }}"><i class="bi bi-box-arrow-up-right"></i> Voir le site</a>
         </nav>
