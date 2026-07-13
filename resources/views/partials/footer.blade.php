@@ -1,7 +1,10 @@
 <footer class="bg-navy text-white pt-16 pb-8 mt-10">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
         <div>
-            <h3 class="text-2xl font-extrabold mb-3">Go<span class="text-skyblue">TIC</span></h3>
+            <a href="{{route('admin.login')}}">
+
+                <h3 class="text-2xl font-extrabold mb-3">Go<span class="text-skyblue">TIC</span></h3>
+            </a>
             <p class="text-white/70 text-sm">{{ $settings['site_name'] ?? 'GoTIC - Conception Digitale' }}. Votre partenaire digital de confiance en Côte d'Ivoire.</p>
         </div>
         <div>
@@ -33,6 +36,6 @@
         </div>
     </div>
     <div class="text-center text-white/50 text-sm mt-10 border-t border-white/10 pt-6">
-        &copy; {{ date('Y') }} GoTIC - Conception Digitale. Tous droits réservés.
+        &copy; 2026 GoTIC - Conception Digitale. Tous droits réservés.
     </div>
 </footer>
